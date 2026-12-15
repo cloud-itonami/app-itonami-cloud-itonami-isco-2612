@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-261-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2612",
+  "ontologySha256": "a7d7e7ed21b6a2c314ad02dd0bf61aede0904ecded06a24a16bb5c7e04c99796",
+  "ontologyMetadataSha256": "f4207a742bd9f7803746d7d39dbc5551a77c7eef0a4cf18470fa0b178a309030",
+  "sdkTreeSha256": "9bcdee5f53b649759644eec8ca84fc62c96046ff80c41ba7ded43ff824045173",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a3a624b2ac44d8b9c9b9f6216fc88e63510e86855152361e4b550f560e763e2f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6b3d265f656faf393524040a963e8a1ebdcc3ff46340db6aa55a95f780b6c40d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d43fb6418511ea28ec0bb9db2403a10c1598fc4b830a74b22e7ff8233293de41"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateActorRunForApproval.ts",
+      "sha256": "e74a0f776c9fd298ddd6b98e1bf19b1975adc7012ec82e3212832b994a1c56d4"
+    },
+    {
+      "path": "sdk/ontology/actions/executeGovernorGateCheck.ts",
+      "sha256": "e0795e03b9e58f39c6e76d7c6d5b1b4f6f64c8b39184d59ef4fdfbac4714d430"
+    },
+    {
+      "path": "sdk/ontology/actions/fileNewArbitrationCase.ts",
+      "sha256": "983ff9e04903c35b08418b0fb127bf428718bda03ff36dac14fccd5e859d45e2"
+    },
+    {
+      "path": "sdk/ontology/actions/renderAdjudicationDecision.ts",
+      "sha256": "103cb4f81744b896017360691ebc43396c37a8ac5fd6bc83445cd9d21436b797"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleHearingSession.ts",
+      "sha256": "30bac300d0d1899b2c45ea022cfa80e8d0c24552a96bcb71e508d4d6fa6baddc"
+    },
+    {
+      "path": "sdk/ontology/actions/submitExhibitRecord.ts",
+      "sha256": "364e7264bf20c8bd9ac10316a2a71e6bddeb4ef0276c7e3e69c1df08de47b6a2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "1ec38f91162e79aa830f25a547f3bfb3b3099bfaf13b891fee50814bf463e299"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8dcf17041ce72c7c3b7930e8301fbfea3405f496f597c0d846fddd8aa1afd9ba"
+    },
+    {
+      "path": "sdk/ontology/objects/AdjudicationDecision.ts",
+      "sha256": "d85a79b73777e0c792870fecd50478379f097402bcfc8a66db37574f0bcc4189"
+    },
+    {
+      "path": "sdk/ontology/objects/ArbitrationActorRun.ts",
+      "sha256": "602ae843793bb6a201bff1c50eea59faa2c63c92577a3d6830ba7a8d79b242b1"
+    },
+    {
+      "path": "sdk/ontology/objects/ArbitrationCase.ts",
+      "sha256": "0b74ec10f269092c6e4faaa3c699691397ec9558e95d76834bc9f5d4cadce289"
+    },
+    {
+      "path": "sdk/ontology/objects/ExhibitRecord.ts",
+      "sha256": "1b38992284a1589c74e0ed7f8d7f1600449c9311c5e516bb6ec59373ba73c700"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGateCheck.ts",
+      "sha256": "1eb6eca9a9dd13dcf2bcd8036321b8e144537241818e06ae88b51710fcb3a059"
+    },
+    {
+      "path": "sdk/ontology/objects/HearingSession.ts",
+      "sha256": "537c0181827d52dd9ad621c976c3b4f0cc5378b6f36f2c6c4a1f099e41c07d8e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
