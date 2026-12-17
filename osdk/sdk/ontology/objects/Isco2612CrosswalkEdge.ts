@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ArbitrationCase } from './ArbitrationCase.js';
+import type { Isco2612ConceptNode } from './Isco2612ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AdjudicationDecision {
+export namespace Isco2612CrosswalkEdge {
   export type PropertyKeys =
-    | 'caseId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionId'
-    | 'decisionType'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApprovalScore'
-    | 'isBinding'
-    | 'renderedDate'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentCase: $SingleLinkAccessor<ArbitrationCase>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2612ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,9 @@ export namespace AdjudicationDecision {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionType'
-     */
-    readonly decisionType: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace AdjudicationDecision {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApprovalScore'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApprovalScore: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsBinding'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBinding: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenderedDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly renderedDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace AdjudicationDecision {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AdjudicationDecision, AdjudicationDecision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2612CrosswalkEdge, Isco2612CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdjudicationDecision.Props = keyof AdjudicationDecision.Props,
-  > = $Osdk.Instance<AdjudicationDecision, OPTIONS, K>;
+    K extends keyof Isco2612CrosswalkEdge.Props = keyof Isco2612CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2612CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AdjudicationDecision.Props = keyof AdjudicationDecision.Props,
+    K extends keyof Isco2612CrosswalkEdge.Props = keyof Isco2612CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AdjudicationDecision extends $ObjectTypeDefinition {
+export interface Isco2612CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AdjudicationDecision';
-  primaryKeyApiName: 'decisionId';
+  apiName: 'Isco2612CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AdjudicationDecision.ObjectSet;
-    props: AdjudicationDecision.Props;
-    linksType: AdjudicationDecision.Links;
-    strictProps: AdjudicationDecision.StrictProps;
-    requiredProps: 'decisionId';
-    apiName: 'AdjudicationDecision';
-    description: 'The final or interim decision rendered in an arbitration case.';
-    displayName: 'Adjudication Decision';
+    objectSet: Isco2612CrosswalkEdge.ObjectSet;
+    props: Isco2612CrosswalkEdge.Props;
+    linksType: Isco2612CrosswalkEdge.Links;
+    strictProps: Isco2612CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2612CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2612 concepts to external registries.';
+    displayName: 'ISCO-2612 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface AdjudicationDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentCase: $ObjectMetadata.Link<ArbitrationCase, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2612ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'decisionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CanonicalTargetId'
        */
-      caseId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,9 @@ export interface AdjudicationDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionType'
-       */
-      decisionType: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface AdjudicationDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApprovalScore'
+       *   display name: 'MappingRelation'
        */
-      governorApprovalScore: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsBinding'
+       *   display name: 'OntologyVerificationState'
        */
-      isBinding: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenderedDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      renderedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface AdjudicationDecision extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AdjudicationDecision';
+    rid: 'ri.Isco2612CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'decisionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AdjudicationDecision = {
+export const Isco2612CrosswalkEdge = {
   type: 'object',
-  apiName: 'AdjudicationDecision',
+  apiName: 'Isco2612CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'decisionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AdjudicationDecision',
+    rid: 'ri.Isco2612CrosswalkEdge',
   },
-} satisfies AdjudicationDecision & { internalDoNotUseMetadata: { rid: string } } as AdjudicationDecision;
+} satisfies Isco2612CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2612CrosswalkEdge;

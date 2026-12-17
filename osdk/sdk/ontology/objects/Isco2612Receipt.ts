@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ArbitrationCase } from './ArbitrationCase.js';
-import type { GovernorGateCheck } from './GovernorGateCheck.js';
+import type { Isco2612SchemeEntry } from './Isco2612SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,52 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ArbitrationActorRun {
+export namespace Isco2612Receipt {
   export type PropertyKeys =
-    | 'caseId'
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentState'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isInterrupted'
-    | 'retryCount'
-    | 'runId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly gateChecks: GovernorGateCheck.ObjectSet;
-    readonly parentCase: $SingleLinkAccessor<ArbitrationCase>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2612SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CompletedAt'
-     */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentState'
-     */
-    readonly currentState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +70,39 @@ export namespace ArbitrationActorRun {
     /**
      *   property status: active
      *
-     *   display name: 'IsInterrupted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isInterrupted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'ReceiptId'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RootCid'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace ArbitrationActorRun {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ArbitrationActorRun, ArbitrationActorRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2612Receipt, Isco2612Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ArbitrationActorRun.Props = keyof ArbitrationActorRun.Props,
-  > = $Osdk.Instance<ArbitrationActorRun, OPTIONS, K>;
+    K extends keyof Isco2612Receipt.Props = keyof Isco2612Receipt.Props,
+  > = $Osdk.Instance<Isco2612Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ArbitrationActorRun.Props = keyof ArbitrationActorRun.Props,
+    K extends keyof Isco2612Receipt.Props = keyof Isco2612Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ArbitrationActorRun extends $ObjectTypeDefinition {
+export interface Isco2612Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ArbitrationActorRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isco2612Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ArbitrationActorRun.ObjectSet;
-    props: ArbitrationActorRun.Props;
-    linksType: ArbitrationActorRun.Links;
-    strictProps: ArbitrationActorRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'ArbitrationActorRun';
-    description: 'A single execution of the langgraph state-graph pipeline for a case.';
-    displayName: 'Arbitration Actor Run';
+    objectSet: Isco2612Receipt.ObjectSet;
+    props: Isco2612Receipt.Props;
+    linksType: Isco2612Receipt.Links;
+    strictProps: Isco2612Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2612Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2612.';
+    displayName: 'ISCO-2612 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,43 +160,30 @@ export interface ArbitrationActorRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gateChecks: $ObjectMetadata.Link<GovernorGateCheck, true>;
-      parentCase: $ObjectMetadata.Link<ArbitrationCase, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2612SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CanonicalTargetId'
        */
-      caseId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CompletedAt'
-       */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentState'
-       */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +205,39 @@ export interface ArbitrationActorRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsInterrupted'
+       *   display name: 'OntologyVerificationState'
        */
-      isInterrupted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'ReceiptId'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RootCid'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface ArbitrationActorRun extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ArbitrationActorRun';
+    rid: 'ri.Isco2612Receipt';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ArbitrationActorRun = {
+export const Isco2612Receipt = {
   type: 'object',
-  apiName: 'ArbitrationActorRun',
+  apiName: 'Isco2612Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ArbitrationActorRun',
+    rid: 'ri.Isco2612Receipt',
   },
-} satisfies ArbitrationActorRun & { internalDoNotUseMetadata: { rid: string } } as ArbitrationActorRun;
+} satisfies Isco2612Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2612Receipt;

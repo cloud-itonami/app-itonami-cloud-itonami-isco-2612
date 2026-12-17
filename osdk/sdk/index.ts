@@ -1,23 +1,16 @@
-export {
-  escalateActorRunForApproval,
-  executeGovernorGateCheck,
-  fileNewArbitrationCase,
-  renderAdjudicationDecision,
-  scheduleHearingSession,
-  submitExhibitRecord,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdjudicationDecision,
-  ArbitrationActorRun,
-  ArbitrationCase,
-  ExhibitRecord,
-  GovernorGateCheck,
-  HearingSession,
+  RepositoryAnchor,
+  Isco2612ConceptNode,
+  Isco2612CrosswalkEdge,
+  Isco2612Receipt,
+  Isco2612SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
